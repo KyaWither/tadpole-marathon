@@ -167,7 +167,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
 
 <section id="wall">
   <h2>The Wall</h2>
-  <p class="lead">Every title in your sheet's order. Dashed tiles are still to go. Posters come from TMDB when a key is set; otherwise you get a poster-style card in the saga colour from your key.</p>
+  <p class="lead">Every title in marathon order. Dashed tiles are still to go. Posters come from TMDB when a key is set; otherwise you get a poster-style card in the saga colour from your key.</p>
   <div class="controls" id="wallctl">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="done" aria-pressed="false">Watched</button>
@@ -245,9 +245,8 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
   </div>
   <h2 style="margin-top:34px">Coming soon</h2>
   <div class="soon" style="margin-top:12px"><div class="s"><b>Avengers: Doomsday</b><span class="tag">2026</span></div></div>
-  <div class="note" id="notes"></div>
 </section>
-<footer>Built from your “Its a Tadpole Marathon Now I Guess” spreadsheet. This product uses the TMDB API but is not endorsed or certified by TMDB. Scores are 0–10. Averages are rounded to one decimal, the same as your sheet.</footer>
+<footer>This product uses the TMDB API but is not endorsed or certified by TMDB. Scores are 0–10. Averages are rounded to one decimal.</footer>
 </main>
 
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
@@ -541,12 +540,6 @@ const binge=[...pstat].sort((a,b)=>b.mins-a.mins)[0];
 facts.push(['Binge champion',binge.p,`${Math.round(binge.mins/60)} hours across ${binge.n} titles`,null]);
 document.getElementById('factGrid').innerHTML=facts.map(f=>`<div class="fact" ${f[3]!==null?`data-i="${f[3]}"`:''}><div class="k">${f[0]}</div><div class="big">${esc(f[1])}</div><div class="d">${f[2]}</div></div>`).join('');
 document.getElementById('factGrid').addEventListener('click',e=>{const t=e.target.closest('.fact[data-i]'); if(t) openItem(+t.dataset.i);});
-
-// notes
-document.getElementById('notes').innerHTML = '<b>Heads-up from the spreadsheet:</b> '+
- 'the sheet has release years, not watch dates, so “order” means the order of your rows. '+
- 'Mama is kept out of every average, crowd and chart; her scores only show inside a title’s pop-up, labelled separately. '+
- 'Moon Knight is still ticked on the Ratings page but not on the checklist, so it counts as not watched.';
 
 // modal
 const modal=document.getElementById('modal'), sheet=document.getElementById('sheet');
