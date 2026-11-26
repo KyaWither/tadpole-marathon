@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tadpole Marvel Marathon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0d0f1f; --surface:#161a30; --surface2:#1e2342; --line:#2b3158;
+  --text:#eef0fc; --muted:#a0a6cb; --accent:#6aabf1; --accent2:#f2a600;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#232a5c55,transparent),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.45}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:#0d0f1fe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover{background:var(--surface2);color:var(--text)}
+header.hero{padding:56px 0 28px}
+.eyebrow{color:var(--accent2);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(46px,9vw,104px);line-height:.92;margin:10px 0 12px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);max-width:620px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.kpi b{display:block;font-family:'Bebas Neue';font-size:54px;line-height:1;letter-spacing:.02em;font-weight:400}
+.kpi small{color:var(--muted);font-size:13px}
+section{padding:40px 0 8px;scroll-margin-top:56px}
+section h2{font-size:40px}
+section p.lead{color:var(--muted);margin:4px 0 18px;max-width:700px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+/* saga meters */
+.meter{display:grid;grid-template-columns:200px 1fr 110px;gap:14px;align-items:center;padding:7px 0}
+.meter .nm{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.sw{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid #ffffff55}
+.track{height:12px;border-radius:6px;background:var(--surface2);overflow:hidden;display:flex}
+.fill{height:100%;border-radius:6px}
+.meter .v{font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.meter{grid-template-columns:1fr 80px}.meter .track{grid-column:1/-1;order:3}}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.chip{background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:600 13px Inter;cursor:pointer}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed=true]{background:var(--accent);color:#08132a;border-color:var(--accent)}
+select,input[type=search]{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font:500 13px Inter}
+input[type=search]{min-width:180px}
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.tile{position:relative;aspect-ratio:2/3;text-align:left;border:1px solid color-mix(in srgb,var(--sc) 45%,#161a30);border-radius:12px;padding:14px 14px 12px;overflow:hidden;cursor:pointer;color:var(--text);font:inherit;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--sc) 34%,transparent),transparent 65%),linear-gradient(180deg,#161a30,#090b18);transition:transform .15s,border-color .15s,box-shadow .15s}
+.tile::before{content:'';position:absolute;inset:8px;border:1px solid #ffffff14;border-radius:7px;pointer-events:none}
+.tile::after{content:'';position:absolute;left:50%;top:38%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:1px solid color-mix(in srgb,var(--sc) 30%,transparent);pointer-events:none;opacity:.5}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 30px #6aabf122;outline:none}
+.tile .pt{display:flex;justify-content:space-between;gap:6px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--sc) 70%,#fff);z-index:1}
+.tile .pti{font-family:'Bebas Neue';text-transform:uppercase;letter-spacing:.03em;line-height:.95;z-index:1;text-shadow:0 2px 14px #000;overflow-wrap:normal;word-break:normal}
+.tile .pti.s1{font-size:36px}.tile .pti.s2{font-size:27px}.tile .pti.s3{font-size:21px}
+.tile .pb2{display:flex;justify-content:space-between;align-items:flex-end;z-index:1}
+.tile .yr{font-family:'Bebas Neue';font-size:26px;line-height:1;color:var(--text);letter-spacing:.05em}
+.tile .rt{font-size:11px;color:var(--muted)}
+.tile.todo{opacity:.55;border-style:dashed;filter:saturate(.6)}
+.tile.todo:hover{opacity:.95;filter:none}
+
+.tile .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tile.has-img::before,.tile.has-img::after{display:none}
+.tile.has-img .pt,.tile.has-img .pti{display:none}
+.tile.has-img .pb2{margin:auto -14px -12px;padding:34px 14px 12px;background:linear-gradient(transparent,#000000d9)}
+.tile.has-img .rt{color:#cfd3ee}
+.keybanner{background:var(--surface);border:1px dashed var(--accent2);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.modalposter{float:left;width:120px;border-radius:10px;margin:0 14px 10px 0}
+.badge{font-weight:800;font-size:13px;padding:3px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.count{color:var(--muted);font-size:13px;margin-bottom:10px}
+/* leaderboard */
+.lb{display:grid;gap:5px}
+.lbrow{display:grid;grid-template-columns:28px minmax(120px,300px) 1fr 70px;gap:10px;align-items:center;font-size:13px;cursor:pointer;padding:3px 6px;border-radius:8px}
+.lbrow:hover{background:var(--surface2)}
+.lbrow .rk{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.lbrow .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.lbrow .bw{height:14px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.lbrow .bf{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.lbrow .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.lbrow .vl small{color:var(--muted);font-weight:500}
+@media(max-width:640px){.lbrow{grid-template-columns:22px 1fr 56px}.lbrow .bw{display:none}}
+/* heatmap */
+.hmwrap{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table.hm{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:760px}
+.hm th{position:sticky;top:0;background:var(--surface);z-index:2;padding:8px 2px;color:var(--muted);font-weight:700}
+.hm td.lab{position:sticky;left:0;background:var(--surface);z-index:1;padding:0 10px 0 12px;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:12px}
+.hm th:first-child{left:0;z-index:3}
+.hm td.c{width:42px;height:28px;text-align:center;font-weight:700;border-radius:5px;font-variant-numeric:tabular-nums}
+.hm td.c.e{background:transparent;color:#3a4075}
+.hm td.avg{font-weight:800;padding-left:8px;font-variant-numeric:tabular-nums}
+/* friends */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.prow{display:grid;grid-template-columns:62px 1fr 78px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.prow .pn{font-weight:700}
+.prow .pb{height:14px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.prow .pf{height:100%;border-radius:0 4px 4px 0}
+.prow .pv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.card h3{font-size:26px;margin-bottom:2px}
+.card .hint{color:var(--muted);font-size:13px;margin-bottom:10px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer}
+.fact:hover{border-color:var(--accent)}
+.fact .k{color:var(--accent2);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.fact .big{font-family:'Bebas Neue';font-size:28px;line-height:1.05;margin:6px 0 4px;letter-spacing:.03em}
+.fact .d{color:var(--muted);font-size:13px}
+.soon{display:flex;gap:12px;flex-wrap:wrap}
+.soon .s{flex:1;min-width:200px;border:1px dashed var(--line);border-radius:var(--radius);padding:16px}
+.soon .s b{font-family:'Bebas Neue';font-size:26px;font-weight:400;letter-spacing:.04em;display:block}
+/* modal */
+#modal{position:fixed;inset:0;background:#05060fcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#modal.open{display:flex}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.sheet h3{font-size:34px;line-height:1}
+.sheet .meta{color:var(--muted);font-size:13px;margin:6px 0 14px}
+.sheet .x{float:right;background:var(--surface2);color:var(--text);border:0;border-radius:99px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.pill{display:inline-block;background:var(--surface2);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;margin:0 4px 6px 0}
+#tip{position:fixed;pointer-events:none;background:#05060f;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;z-index:60;display:none;max-width:260px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+table.mx{border-collapse:separate;border-spacing:3px;font-size:12px}
+.mx th{color:var(--muted);font-weight:700;padding:4px 6px}
+.mx td{width:48px;height:34px;text-align:center;font-weight:700;border-radius:6px;font-variant-numeric:tabular-nums}
+.mx td.e{color:#3a4075}
+.take{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.take h4{margin:0 0 8px;font-family:'Bebas Neue';font-size:26px;font-weight:400;letter-spacing:.04em}
+.take .ln{font-size:13px;margin:5px 0;cursor:pointer;color:var(--muted)}
+.take .ln b{color:var(--text)}
+.take .ln:hover b{color:var(--accent)}
+.up{color:#87d5ad;font-weight:700}.dn{color:#ec7d7e;font-weight:700}
+.nextbox{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.nextbox .pick{flex:1;min-width:260px}
+.btn{background:var(--accent);color:#08132a;border:0;border-radius:99px;padding:10px 18px;font:700 14px Inter;cursor:pointer}
+.btn.alt{background:var(--surface2);color:var(--text)}
+.btn:hover{filter:brightness(1.1)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
+.note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#top">Overview</a><a href="#progress">Progress</a><a href="#wall">The Wall</a><a href="#ratings">Ratings</a><a href="#heat">Who rated what</a><a href="#sagarank">Best saga</a><a href="#friends">Friends</a><a href="#match">Taste match</a><a href="#takes">Hot takes</a><a href="#facts">Fun facts</a><a href="#next">What's next</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Tadpoles Catch Up · Marvel marathon</div>
+  <h1>The Tadpole<br><span>Marathon</span></h1>
+  <p class="sub">Everything the group has watched, who was there, and what everybody thought of it. Click any title for the full breakdown.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main class="wrap">
+<section id="progress">
+  <h2>Marathon progress</h2>
+  <p class="lead">How far through each saga we are. Bars fill with titles the marathon has finished.</p>
+  <div class="card" id="sagas"></div>
+</section>
+
+<section id="wall">
+  <h2>The Wall</h2>
+  <p class="lead">Every title in your sheet's order. Dashed tiles are still to go. Posters come from TMDB when a key is set; otherwise you get a poster-style card in the saga colour from your key.</p>
+  <div class="controls" id="wallctl">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="done" aria-pressed="false">Watched</button>
+    <button class="chip" data-f="todo" aria-pressed="false">To go</button>
+    <select id="sagaSel" aria-label="Saga"></select>
+    <select id="typeSel" aria-label="Type"><option value="">Movies + shows</option><option>Movie</option><option>Show</option><option>Special</option></select>
+    <select id="sortSel" aria-label="Sort"><option value="">Marathon order</option><option value="year">Release year</option><option value="rating">Highest rated</option><option value="runtime">Longest</option></select>
+    <input type="search" id="q" placeholder="Search titles…" aria-label="Search titles">
+  </div>
+  <div class="keybanner" id="keybanner" hidden>Posters are off. Paste your free TMDB API key into <b>TMDB_KEY</b> near the top of the script in this file to turn them on.</div>
+  <div class="count" id="wallcount"></div>
+  <div class="wall" id="wallgrid"></div>
+</section>
+
+<section id="ratings">
+  <h2>Ratings leaderboard</h2>
+  <p class="lead">Average of everyone's scores out of 10. The small number is how many people rated it.</p>
+  <div class="controls" id="lbctl">
+    <button class="chip" data-m="top" aria-pressed="true">Top 10</button>
+    <button class="chip" data-m="bottom" aria-pressed="false">Bottom 10</button>
+    <button class="chip" data-m="all" aria-pressed="false">Everything</button>
+  </div>
+  <div class="card"><div class="lb" id="lb"></div></div>
+</section>
+
+<section id="heat">
+  <h2>Who rated what</h2>
+  <p class="lead">Brighter means a higher score. Empty squares are people who didn't rate it. Scroll sideways on a phone.</p>
+  <div class="hmwrap"><table class="hm" id="hm"></table></div>
+</section>
+
+<section id="sagarank">
+  <h2>Best saga</h2>
+  <p class="lead">Average score of the titles each saga has been rated on, with how many have scores so far.</p>
+  <div class="card" id="sagaRank"></div>
+</section>
+
+<section id="friends">
+  <h2>The friends</h2>
+  <p class="lead">Who showed up, and who's the harshest critic.</p>
+  <div class="two">
+    <div class="card"><h3>Titles watched</h3><div class="hint">Marathon titles each person was there for</div><div id="attBars"></div></div>
+    <div class="card"><h3>Average score given</h3><div class="hint">Only people with 5+ ratings. n = how many titles they rated</div><div id="avgBars"></div></div>
+  </div>
+</section>
+
+<section id="match">
+  <h2>Taste match</h2>
+  <p class="lead">How far apart two friends' scores usually are on titles they both rated. Smaller gap = more in sync. Only people with 10+ ratings, and pairs with 6+ shared titles.</p>
+  <div class="card" style="overflow:auto"><table class="mx" id="mx"></table></div>
+  <div class="pair" id="pairFacts" style="margin-top:12px"></div>
+</section>
+
+<section id="takes">
+  <h2>Hot takes</h2>
+  <p class="lead">Each friend's biggest disagreements with everyone else's average. Click a title to open it.</p>
+  <div class="pair" id="takesGrid"></div>
+</section>
+
+<section id="facts">
+  <h2>Fun facts</h2>
+  <p class="lead">Click a card to open the title.</p>
+  <div class="facts" id="factGrid"></div>
+</section>
+
+<section id="next">
+  <h2>What's next?</h2>
+  <p class="lead">Can't decide? Let the page choose from everything still to go.</p>
+  <div class="nextbox">
+    <div class="card" style="display:flex;gap:10px;flex-direction:column;justify-content:center;min-width:220px">
+      <button class="btn" id="btnNext">Next in the marathon order</button>
+      <button class="btn alt" id="btnRand">Surprise me</button>
+    </div>
+    <div class="card pick" id="pick"><div class="count">Press a button.</div></div>
+  </div>
+  <h2 style="margin-top:34px">Coming soon</h2>
+  <div class="soon" style="margin-top:12px"><div class="s"><b>Avengers: Doomsday</b><span class="tag">2026</span></div></div>
+  <div class="note" id="notes"></div>
+</section>
+<footer>Built from your “Its a Tadpole Marathon Now I Guess” spreadsheet. This product uses the TMDB API but is not endorsed or certified by TMDB. Scores are 0–10. Averages are rounded to one decimal, the same as your sheet.</footer>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="tip"></div>
+
+<script>
+const DATA = {"people":["Kya","Tina","Val","Lurk","Nova","Lyn","Abby","Koya","Lia","Jake","Kurtis","Faye","Lelo"],"items":[{"t":"Eyes of Wakanda","y":2025,"k":"Show","len":102.0,"w":true,"a":["Kya","Val"],"ph":"Phase Six","r":{"Kya":6.0,"Val":6.0},"mama":true,"mr":8.0},{"t":"Captain America: The First Avenger","y":2011,"k":"Movie","len":124.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Abby","Koya","Lia"],"ph":"Phase One","r":{"Kya":7.0,"Tina":8.0,"Val":8.0,"Lurk":8.0,"Nova":7.0,"Koya":6.9,"Lia":5.0},"mama":true,"mr":10.0},{"t":"Captain Marvel","y":2019,"k":"Movie","len":128.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Lyn","Lia"],"ph":"Phase Three","r":{"Kya":7.0,"Tina":7.0,"Lurk":6.0,"Nova":7.0,"Lia":6.0},"mama":true,"mr":10.0},{"t":"Iron Man","y":2008,"k":"Movie","len":126.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Abby","Koya","Lia"],"ph":"Phase One","r":{"Kya":7.0,"Tina":9.0,"Val":10.0,"Lurk":8.0,"Nova":8.0,"Koya":8.0,"Lia":8.0},"mama":true,"mr":10.0},{"t":"Iron Man 2","y":2010,"k":"Movie","len":124.0,"w":true,"a":["Kya","Tina","Val","Lurk","Abby","Lia"],"ph":"Phase One","r":{"Kya":8.0,"Tina":9.0,"Val":10.0,"Lurk":7.0,"Lia":6.0},"mama":true,"mr":10.0},{"t":"The Incredible Hulk","y":2008,"k":"Movie","len":112.0,"w":true,"a":["Kya","Tina","Lurk","Abby","Lia","Jake"],"ph":"Phase One","r":{"Kya":2.0,"Tina":0.0,"Lurk":1.0,"Lia":7.0,"Jake":2.0},"mama":true,"mr":8.0},{"t":"Thor","y":2011,"k":"Movie","len":115.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Abby","Lia"],"ph":"Phase One","r":{"Kya":7.0,"Tina":7.0,"Val":6.0,"Lurk":9.0,"Nova":8.0,"Lia":8.5},"mama":true,"mr":8.0},{"t":"The Avengers","y":2012,"k":"Movie","len":143.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Abby","Koya","Lia","Jake"],"ph":"Phase One","r":{"Kya":10.0,"Tina":8.0,"Val":10.0,"Lurk":10.0,"Nova":8.0,"Koya":10.0,"Lia":8.0,"Jake":9.5},"mama":true,"mr":10.0},{"t":"Thor: The Dark World","y":2013,"k":"Movie","len":112.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Abby","Lia"],"ph":"Phase Two","r":{"Kya":8.0,"Tina":8.0,"Val":7.0,"Lurk":8.0,"Nova":7.0,"Lia":6.0},"mama":true,"mr":5.0},{"t":"Iron Man 3","y":2013,"k":"Movie","len":131.0,"w":true,"a":["Kya","Tina","Val","Lurk","Abby","Lia"],"ph":"Phase Two","r":{"Kya":7.0,"Tina":7.0,"Val":8.0,"Lurk":8.0,"Lia":5.0},"mama":false,"mr":null},{"t":"Captain America: The Winter Soldier","y":2014,"k":"Movie","len":136.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Abby","Lia"],"ph":"Phase Two","r":{"Kya":9.0,"Tina":8.0,"Val":8.0,"Lurk":8.0,"Nova":8.0,"Lia":8.0},"mama":false,"mr":null},{"t":"Guardians of The Galaxy","y":2014,"k":"Movie","len":121.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lia"],"ph":"Phase Two","r":{"Kya":9.0,"Tina":8.0,"Val":7.0,"Lurk":10.0,"Nova":10.0,"Lia":5.0},"mama":false,"mr":null},{"t":"Guardians of The Galaxy Vol. 2","y":2017,"k":"Movie","len":136.0,"w":true,"a":["Kya","Val","Lurk","Nova","Lia"],"ph":"Phase Three","r":{"Kya":7.0,"Val":8.0,"Lurk":8.0,"Nova":10.0,"Lia":7.0},"mama":false,"mr":null},{"t":"I Am Groot","y":2022,"k":"Show","len":19.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lia"],"ph":"Phase Four","r":{"Kya":8.0,"Tina":10.0,"Val":10.0,"Lurk":10.0,"Nova":9.0,"Lia":9.0},"mama":false,"mr":null},{"t":"Avengers: Age of Ultron","y":2015,"k":"Movie","len":141.0,"w":true,"a":["Kya","Tina","Val","Nova","Abby","Lia"],"ph":"Phase Two","r":{"Kya":8.0,"Tina":8.0,"Val":8.0,"Nova":10.0,"Lia":8.0},"mama":false,"mr":null},{"t":"Ant-Man","y":2015,"k":"Movie","len":117.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Abby","Lia","Kurtis"],"ph":"Phase Two","r":{"Kya":7.0,"Tina":7.77,"Lurk":8.0,"Nova":8.0,"Lia":6.0,"Kurtis":7.0},"mama":false,"mr":null},{"t":"Captain America: Civil War","y":2016,"k":"Movie","len":147.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Abby","Koya","Lia"],"ph":"Phase Three","r":{"Kya":10.0,"Tina":9.98,"Val":9.0,"Lurk":10.0,"Nova":9.0,"Lia":9.0},"mama":false,"mr":null},{"t":"Black Widow","y":2021,"k":"Movie","len":133.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Abby","Lia"],"ph":"Phase Four","r":{"Kya":7.0,"Tina":8.0,"Lurk":8.0,"Nova":7.0,"Lia":7.0},"mama":false,"mr":null},{"t":"Black Panther","y":2018,"k":"Movie","len":134.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Abby","Lia","Kurtis"],"ph":"Phase Three","r":{"Kya":10.0,"Tina":10.0,"Val":10.0,"Lurk":10.0,"Nova":10.0,"Lyn":10.0,"Lia":10.0,"Kurtis":9.0},"mama":false,"mr":null},{"t":"Spider-Man: Homecoming","y":2017,"k":"Movie","len":133.0,"w":true,"a":["Kya","Tina","Nova","Abby","Lia","Kurtis"],"ph":"Phase Three","r":{"Kya":10.0,"Tina":10.0,"Nova":8.0,"Lia":8.0,"Kurtis":9.0},"mama":false,"mr":null},{"t":"Doctor Strange","y":2016,"k":"Movie","len":115.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Abby","Lia","Jake"],"ph":"Phase Three","r":{"Kya":8.0,"Tina":8.5,"Val":8.0,"Lurk":9.0,"Nova":9.0,"Lia":7.5,"Jake":7.5},"mama":false,"mr":null},{"t":"Thor: Ragnarok","y":2017,"k":"Movie","len":130.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Abby","Lia","Jake"],"ph":"Phase Three","r":{"Kya":8.0,"Tina":9.0,"Lurk":9.0,"Nova":8.0,"Lia":8.0,"Jake":8.5},"mama":false,"mr":null},{"t":"Ant-Man and the Wasp","y":2018,"k":"Movie","len":118.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Abby","Koya","Lia","Kurtis"],"ph":"Phase Three","r":{"Kya":7.0,"Tina":7.77,"Lurk":6.0,"Nova":7.0,"Koya":7.78,"Lia":7.5,"Kurtis":8.0},"mama":false,"mr":null},{"t":"Avengers: Infinity War","y":2018,"k":"Movie","len":149.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Lia","Jake","Kurtis"],"ph":"Phase Three","r":{"Kya":10.0,"Tina":9.99,"Val":10.0,"Lurk":10.0,"Nova":10.0,"Lyn":10.0,"Lia":10.0,"Jake":10.0,"Kurtis":9.99},"mama":false,"mr":null},{"t":"Avengers: Endgame","y":2019,"k":"Movie","len":181.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Koya","Lia","Jake","Kurtis","Faye","Lelo"],"ph":"Phase Three","r":{"Kya":10.0,"Tina":9.0,"Val":9.0,"Lurk":10.0,"Nova":9.0,"Lyn":10.0,"Koya":10.0,"Lia":9.0,"Jake":10.0,"Kurtis":9.5,"Faye":10.0,"Lelo":10.0},"mama":false,"mr":null},{"t":"Loki Season 1","y":2021,"k":"Show","len":248.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Lia","Jake","Lelo"],"ph":"Phase Four","r":{"Kya":8.0,"Tina":7.77,"Val":7.0,"Lurk":8.0,"Nova":7.0,"Lyn":7.5,"Lia":7.0,"Jake":7.0,"Lelo":8.5},"mama":false,"mr":null},{"t":"WandaVision","y":2021,"k":"Show","len":270.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Abby","Lia"],"ph":"Phase Four","r":{"Kya":9.0,"Tina":10.0,"Lurk":10.0,"Nova":10.0,"Abby":8.0,"Lia":9.0},"mama":false,"mr":null},{"t":"Shang-Chi and the Legend of the Ten Rings","y":2021,"k":"Movie","len":132.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Koya","Lia"],"ph":"Phase Four","r":{"Kya":8.0,"Tina":9.0,"Val":7.0,"Lurk":8.0,"Nova":8.0,"Koya":8.0,"Lia":6.0},"mama":false,"mr":null},{"t":"The Falcon and the Winter Soldier","y":2021,"k":"Show","len":265.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Koya","Lia"],"ph":"Phase Four","r":{"Kya":7.0,"Tina":8.5,"Lurk":8.0,"Nova":7.5,"Koya":7.5,"Lia":8.0},"mama":false,"mr":null},{"t":"Spider-Man: Far From Home","y":2019,"k":"Movie","len":129.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lia"],"ph":"Phase Three","r":{"Kya":8.0,"Tina":9.0,"Val":8.0,"Lurk":9.0,"Nova":8.0,"Lia":8.0},"mama":false,"mr":null},{"t":"Spider-Man: Into the Spider-Verse","y":2018,"k":"Movie","len":117.0,"w":true,"a":["Kya","Tina","Val","Lurk","Lyn","Abby"],"ph":"Spider-Man Saga","r":{"Kya":10.0,"Tina":10.0,"Val":10.0,"Lurk":10.0,"Lyn":10.0,"Abby":10.0},"mama":false,"mr":null},{"t":"Your Friendly Neighborhood Spider-Man","y":2025,"k":"Show","len":256.0,"w":true,"a":["Kya"],"ph":"Spider-Man Saga","r":{"Kya":8.0},"mama":false,"mr":null},{"t":"Spider-Man","y":2002,"k":"Movie","len":121.0,"w":true,"a":["Kya","Tina","Val","Lurk","Lyn","Abby"],"ph":"Spider-Man Saga","r":{"Kya":8.0,"Tina":8.0,"Val":6.0,"Lurk":9.0,"Lyn":7.0,"Abby":10.0},"mama":false,"mr":null},{"t":"Spider-Man 2","y":2004,"k":"Movie","len":127.0,"w":true,"a":["Kya","Tina","Val"],"ph":"Spider-Man Saga","r":{"Kya":9.0,"Tina":8.0,"Val":8.0},"mama":false,"mr":null},{"t":"Spider-Man 3","y":2007,"k":"Movie","len":139.0,"w":true,"a":["Kya","Tina","Lyn","Koya"],"ph":"Spider-Man Saga","r":{"Kya":5.0,"Tina":5.0,"Lyn":4.0,"Koya":4.0},"mama":false,"mr":null},{"t":"The Amazing Spider-Man","y":2012,"k":"Movie","len":136.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn"],"ph":"Spider-Man Saga","r":{"Kya":8.0,"Tina":8.0,"Val":8.0,"Lurk":8.0,"Nova":7.0,"Lyn":7.5},"mama":false,"mr":null},{"t":"The Amazing Spider-Man 2","y":2014,"k":"Movie","len":142.0,"w":true,"a":["Kya","Tina","Lurk","Nova","Lyn"],"ph":"Spider-Man Saga","r":{"Kya":8.0,"Tina":8.0,"Lurk":9.0,"Nova":8.0,"Lyn":9.0},"mama":false,"mr":null},{"t":"Venom","y":2018,"k":"Movie","len":112.0,"w":true,"a":["Kya","Tina","Val","Lurk"],"ph":"Sony Spider-Manless Saga","r":{"Kya":6.0,"Tina":7.0,"Val":8.5,"Lurk":8.0},"mama":false,"mr":null},{"t":"Venom: Let There Be Carnage","y":2021,"k":"Movie","len":97.0,"w":true,"a":["Kya","Tina","Abby","Koya"],"ph":"Sony Spider-Manless Saga","r":{"Kya":5.0,"Tina":6.0,"Abby":6.0,"Koya":6.0},"mama":false,"mr":null},{"t":"Madame Web","y":2024,"k":"Movie","len":116.0,"w":true,"a":["Kya","Val","Lurk","Koya"],"ph":"Sony Spider-Manless Saga","r":{"Kya":3.0,"Val":3.0,"Lurk":5.0,"Koya":2.0},"mama":false,"mr":null},{"t":"Eternals","y":2021,"k":"Movie","len":156.0,"w":true,"a":["Kya","Val","Lurk","Nova","Lyn","Koya"],"ph":"Phase Four","r":{"Kya":9.0,"Val":9.0,"Lurk":8.0,"Nova":9.0,"Lyn":8.0,"Koya":9.0},"mama":false,"mr":null},{"t":"Spider-Man: No Way Home","y":2021,"k":"Movie","len":148.0,"w":true,"a":["Kya","Tina","Val","Abby","Koya","Lia","Lelo"],"ph":"Phase Four","r":{"Kya":9.0,"Tina":9.0,"Val":10.0,"Abby":8.0,"Koya":9.0,"Lia":9.5,"Lelo":8.0},"mama":false,"mr":null},{"t":"Venom: The Last Dance","y":2024,"k":"Movie","len":110.0,"w":false,"a":[],"ph":"Sony Spider-Manless Saga","r":{},"mama":false,"mr":null},{"t":"Morbius","y":2022,"k":"Movie","len":104.0,"w":true,"a":["Kya","Val"],"ph":"Sony Spider-Manless Saga","r":{"Kya":7.0,"Val":7.0},"mama":false,"mr":null},{"t":"Kraven the Hunter","y":2024,"k":"Movie","len":126.0,"w":false,"a":[],"ph":"Sony Spider-Manless Saga","r":{},"mama":false,"mr":null},{"t":"Spider-Man: Across the Spider-Verse","y":2023,"k":"Movie","len":140.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Koya","Lia"],"ph":"Spider-Man Saga","r":{"Kya":10.0,"Tina":10.0,"Val":10.0,"Lurk":9.0,"Nova":10.0,"Koya":10.0,"Lia":10.0},"mama":false,"mr":null},{"t":"What If...? Season 1 Doctor Strange Episode","y":2021,"k":"Show","len":249.0,"w":true,"a":["Kya","Tina","Lurk","Nova"],"ph":"Phase Four","r":{"Kya":10.0,"Tina":9.0,"Lurk":10.0,"Nova":8.0},"mama":false,"mr":null},{"t":"Doctor Strange in the Multiverse of Madness","y":2022,"k":"Movie","len":126.0,"w":true,"a":["Kya","Nova","Lyn","Lia"],"ph":"Phase Four","r":{"Kya":7.0,"Nova":7.0,"Lyn":7.0,"Lia":7.5},"mama":false,"mr":null},{"t":"Hawkeye","y":2021,"k":"Show","len":242.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Moon Knight","y":2022,"k":"Show","len":261.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Black Panther: Wakanda Forever","y":2022,"k":"Movie","len":161.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Echo","y":2024,"k":"Show","len":189.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"She-Hulk: Attorney at Law","y":2022,"k":"Show","len":233.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Ironheart","y":2025,"k":"Show","len":259.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"Marvel Zombies","y":2025,"k":"Show","len":132.0,"w":false,"a":[],"ph":"Phase Six","r":{},"mama":false,"mr":null},{"t":"Ms. Marvel","y":2022,"k":"Show","len":237.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Thor: Love and Thunder","y":2022,"k":"Movie","len":119.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Werewolf By Night","y":2022,"k":"Special","len":52.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"The Guardians of the Galaxy Holiday Special","y":2022,"k":"Special","len":42.0,"w":false,"a":[],"ph":"Phase Four","r":{},"mama":false,"mr":null},{"t":"Wonder Man","y":2026,"k":"Show","len":225.0,"w":false,"a":[],"ph":"Phase Six","r":{},"mama":false,"mr":null},{"t":"Ant-Man and the Wasp: Quantumania","y":2023,"k":"Movie","len":125.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"Guardians of the Galaxy Vol. 3","y":2023,"k":"Movie","len":149.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"Secret Invasion","y":2023,"k":"Show","len":223.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"X-Men: First Class","y":2011,"k":"Movie","len":132.0,"w":true,"a":["Kya","Val","Lurk","Nova"],"ph":"X-Men Saga","r":{"Kya":8.0,"Val":8.0,"Lurk":9.0,"Nova":8.0},"mama":false,"mr":null},{"t":"X-Men Origins: Wolverine","y":2009,"k":"Movie","len":107.0,"w":true,"a":["Kya","Val","Lurk","Nova"],"ph":"X-Men Saga","r":{"Kya":6.0,"Val":7.0,"Lurk":8.0,"Nova":7.0},"mama":false,"mr":null},{"t":"X-Men","y":2000,"k":"Movie","len":104.0,"w":true,"a":["Kya","Val","Lurk","Nova","Koya","Lia","Lelo"],"ph":"X-Men Saga","r":{"Kya":6.0,"Val":6.0,"Lurk":7.0,"Nova":8.0,"Koya":6.0,"Lia":7.0,"Lelo":7.0},"mama":false,"mr":null},{"t":"X2","y":2003,"k":"Movie","len":134.0,"w":true,"a":["Kya","Lurk"],"ph":"X-Men Saga","r":{"Kya":8.0,"Lurk":8.0},"mama":false,"mr":null},{"t":"X-Men: The Last Stand","y":2006,"k":"Movie","len":104.0,"w":true,"a":["Kya","Val","Lurk"],"ph":"X-Men Saga","r":{"Kya":6.0,"Val":6.0,"Lurk":7.0},"mama":false,"mr":null},{"t":"The Wolverine","y":2013,"k":"Movie","len":126.0,"w":true,"a":["Kya","Lurk"],"ph":"X-Men Saga","r":{"Kya":6.0,"Lurk":6.0},"mama":false,"mr":null},{"t":"X-Men: Days of Future Past","y":2014,"k":"Movie","len":131.0,"w":true,"a":["Kya","Val","Lurk"],"ph":"X-Men Saga","r":{"Kya":8.0,"Val":9.0,"Lurk":9.0},"mama":false,"mr":null},{"t":"X-Men: Apocalypse","y":2016,"k":"Movie","len":144.0,"w":true,"a":["Kya","Val"],"ph":"X-Men Saga","r":{"Kya":6.0,"Val":6.0},"mama":false,"mr":null},{"t":"Dark Phoenix","y":2019,"k":"Movie","len":114.0,"w":true,"a":["Kya","Val","Lurk"],"ph":"X-Men Saga","r":{"Kya":2.0,"Val":3.0,"Lurk":3.0},"mama":false,"mr":null},{"t":"Deadpool","y":2016,"k":"Movie","len":108.0,"w":true,"a":["Kya","Lurk"],"ph":"X-Men Saga","r":{"Kya":8.0,"Lurk":8.0},"mama":false,"mr":null},{"t":"Deadpool 2","y":2018,"k":"Movie","len":119.0,"w":true,"a":["Kya","Lurk"],"ph":"X-Men Saga","r":{"Kya":5.0,"Lurk":4.0},"mama":false,"mr":null},{"t":"The New Mutants","y":2020,"k":"Movie","len":94.0,"w":true,"a":["Kya","Tina","Lurk"],"ph":"X-Men Saga","r":{"Kya":4.0,"Tina":4.0,"Lurk":6.0},"mama":false,"mr":null},{"t":"Logan","y":2017,"k":"Movie","len":137.0,"w":true,"a":["Kya","Lurk"],"ph":"X-Men Saga","r":{},"mama":false,"mr":null},{"t":"The Marvels","y":2023,"k":"Movie","len":105.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"Loki Season 2","y":2023,"k":"Show","len":257.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"What If...? Season 2","y":2023,"k":"Show","len":233.0,"w":true,"a":["Kya","Val"],"ph":"Phase Five","r":{"Kya":5.0,"Val":6.0},"mama":false,"mr":null},{"t":"Blade","y":1998,"k":"Movie","len":120.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Blade II","y":2002,"k":"Movie","len":115.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Hulk","y":2003,"k":"Movie","len":138.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Daredevil","y":2003,"k":"Movie","len":104.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Blade Trinity","y":2004,"k":"Movie","len":122.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Elektra","y":2005,"k":"Movie","len":97.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Fantastic Four","y":2005,"k":"Movie","len":105.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Fantastic Four: Rise of the Silver Surfer","y":2007,"k":"Movie","len":92.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Ghost Rider","y":2007,"k":"Movie","len":114.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Ghost Rider: Spirit of Vengeance","y":2011,"k":"Movie","len":96.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Fant4stic Four","y":2015,"k":"Movie","len":101.0,"w":false,"a":[],"ph":"Extended Universes Saga","r":{},"mama":false,"mr":null},{"t":"Deadpool & Wolverine","y":2024,"k":"Movie","len":127.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"Agatha All Along","y":2024,"k":"Show","len":305.0,"w":true,"a":["Kya","Tina","Val","Lurk","Nova","Lyn","Abby","Koya","Lia"],"ph":"Phase Five","r":{"Kya":10.0,"Tina":9.0,"Val":10.0,"Lurk":10.0,"Nova":10.0,"Lyn":10.0,"Abby":10.0,"Koya":10.0,"Lia":9.5},"mama":false,"mr":null},{"t":"What If...? Season 3","y":2024,"k":"Show","len":232.0,"w":true,"a":["Kya","Val"],"ph":"Phase Five","r":{"Kya":4.0,"Val":3.0},"mama":false,"mr":null},{"t":"Captain America: Brave New World","y":2025,"k":"Movie","len":118.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"Thunderbolts*","y":2025,"k":"Movie","len":126.0,"w":false,"a":[],"ph":"Phase Five","r":{},"mama":false,"mr":null},{"t":"The Fantastic Four: First Steps","y":2025,"k":"Movie","len":115.0,"w":false,"a":[],"ph":"Phase Six","r":{},"mama":false,"mr":null},{"t":"The Punisher: One Last Kill","y":2026,"k":"Special","len":44.0,"w":false,"a":[],"ph":"Phase Six","r":{},"mama":false,"mr":null},{"t":"Spider-Man: Brand New Day","y":2026,"k":"Movie","len":145.0,"w":false,"a":[],"ph":"Phase Six","r":{},"mama":false,"mr":null},{"t":"VisionQuest","y":2026,"k":"Show","len":374.0,"w":true,"a":["Kya","Val","Lurk","Abby","Koya","Lia","Lelo"],"ph":"Phase Six","r":{"Kya":8.0,"Val":8.0,"Lurk":9.0,"Abby":6.0,"Koya":7.0,"Lia":7.0,"Lelo":9.0},"mama":false,"mr":null},{"t":"Avengers: Doomsday","y":2026,"k":"Movie","len":null,"w":false,"a":[],"ph":"Phase Six","r":{},"mama":false,"mr":null}]};
+const SAGAS = [
+  {n:'Phase One',c:'#A2CED5'},{n:'Phase Two',c:'#D27A7A'},{n:'Phase Three',c:'#E0AA75'},
+  {n:'Phase Four',c:'#BEA4D7'},{n:'Phase Five',c:'#78A1CD'},{n:'Phase Six',c:'#87D5AD'},
+  {n:'Spider-Man Saga',c:'#5A70ED'},{n:'Sony Spider-Manless Saga',c:'#9a9a9a'},
+  {n:'X-Men Saga',c:'#8fa5ad'},{n:'Extended Universes Saga',c:'#F7EB96'}
+];
+const SC = Object.fromEntries(SAGAS.map(s=>[s.n,s.c]));
+const P = DATA.people; // Mama is tracked separately and kept out of every group number
+const mean = a => a.reduce((x,y)=>x+y,0)/a.length;
+const sd = a => { const m=mean(a); return Math.sqrt(mean(a.map(x=>(x-m)**2))); };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtH = m => m>=60 ? Math.floor(m/60)+'h '+(m%60?String(m%60).padStart(2,'0')+'m':'') : m+'m';
+
+const items = DATA.items.filter(i=>i.t!=='Avengers: Doomsday').map((it,idx)=>{
+  const vals = Object.values(it.r);
+  const crowd = [...new Set([...(it.a||[]), ...Object.keys(it.r)])];
+  return {...it, idx, vals, avg: vals.length ? Math.round(mean(vals)*10)/10 : null, crowd};
+});
+const watched = items.filter(i=>i.w);
+const rated = items.filter(i=>i.avg!==null);
+
+// colour helpers
+function heat(v){
+  const t=Math.max(0,Math.min(1,v/10));
+  const a=[34,40,78], b=[106,171,241];
+  const c=a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+  return {bg:`rgb(${c})`, fg: t>.55 ? '#08132a' : '#dfe4ff'};
+}
+function badge(v){ if(v===null) return ''; const h=heat(v); return `<span class="badge" style="background:${h.bg};color:${h.fg}">${v.toFixed(1)}</span>`; }
+
+// tooltip
+const tip=document.getElementById('tip');
+function showTip(e,html){ tip.innerHTML=html; tip.style.display='block'; const w=tip.offsetWidth; tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px'; }
+function hideTip(){ tip.style.display='none'; }
+
+
+// ===== TMDB posters =====
+// 1) Get a free key at themoviedb.org (Settings > API), 2) paste the "API Key" (v3) below.
+const TMDB_KEY = '1de4d174fd29a837a9dd0195ec321801';
+const IMG = 'https://image.tmdb.org/t/p/';
+// Fix titles TMDB would not find as written.
+// type: 'tv' | 'movie' | 'any' (tries both). imdb: look up by IMDb id instead of searching.
+const OVERRIDES = {
+  'Fant4stic Four': {q:'Fantastic Four', type:'movie', year:2015},
+  'X2': {q:'X2: X-Men United', type:'movie'},
+  'Thunderbolts*': {q:'Thunderbolts', type:'movie'},
+  'Blade II': {q:'Blade II', type:'movie', year:2002},
+  'Blade Trinity': {q:'Blade: Trinity', type:'movie', year:2004},
+  'The Punisher: One Last Kill': {imdb:'tt36042156'},
+  // What If...? is TMDB show 91363; each season gets its own poster
+  'What If...? Season 1 Doctor Strange Episode': {tv:91363, season:1},
+  'What If...? Season 2': {tv:91363, season:2},
+  'What If...? Season 3': {tv:91363, season:3},
+};
+const POSTER_CACHE_KEY = 'tadpole-posters-v3';
+const POSTERS = {};
+try { Object.assign(POSTERS, JSON.parse(localStorage.getItem(POSTER_CACHE_KEY) || '{}')); } catch(e) {}
+for (const k of Object.keys(POSTERS)) if (!POSTERS[k]) delete POSTERS[k];
+const cleanTitle = t => t.replace(/\s+Season\s+\d+.*$/i,'').trim();
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const TM = 'https://api.themoviedb.org/3';
+async function tget(path){
+  const r = await fetch(`${TM}${path}${path.includes('?')?'&':'?'}api_key=${TMDB_KEY}`);
+  if(!r.ok) throw new Error('TMDB '+r.status);
+  return r.json();
+}
+async function tmdbPoster(it){
+  const o = OVERRIDES[it.t] || {};
+  // Look up by IMDb id (used for one-off specials)
+  if (o.imdb) {
+    const f = await tget(`/find/${o.imdb}?external_source=imdb_id`);
+    const hit = [...(f.movie_results||[]),...(f.tv_results||[])].find(x=>x.poster_path);
+    return hit ? hit.poster_path : '';
+  }
+  // Known TMDB show id: go straight to the season poster
+  if (o.tv) {
+    if (o.season) { try { const s = await tget(`/tv/${o.tv}/season/${o.season}`); if (s.poster_path) return s.poster_path; } catch(e) {} }
+    const sh = await tget(`/tv/${o.tv}`);
+    return sh.poster_path || '';
+  }
+  const tv = o.type ? o.type==='tv' : it.k==='Show';
+  const q = o.q || cleanTitle(it.t);
+  const sm = it.t.match(/Season\s+(\d+)/i);
+  const season = o.season || (tv && sm ? +sm[1] : 0);
+  const kinds = o.type==='any' ? ['movie','tv'] : [tv?'tv':'movie'];
+  for (const kind of kinds) {
+    const isTv = kind==='tv';
+    const yr = `&${isTv?'first_air_date_year':'year'}=${o.year||it.y}`;
+    for (const extra of [yr,'']) {
+      const res = (await tget(`/search/${kind}?query=${encodeURIComponent(q)}${extra}`)).results.filter(x=>x.poster_path);
+      const hit = res.find(x=>norm(x.title||x.name||'')===norm(q)) || res[0];
+      if (!hit) continue;
+      if (isTv && season) {
+        try { const s = await tget(`/tv/${hit.id}/season/${season}`); if (s.poster_path) return s.poster_path; } catch(e) {}
+      }
+      return hit.poster_path;
+    }
+  }
+  return '';
+}
+async function loadPosters(){
+  if (!TMDB_KEY) return;
+  const todo = DATA.items.filter(i=>i.t!=='Avengers: Doomsday' && !(i.t in POSTERS));
+  let miss = {};
+  try { miss = JSON.parse(localStorage.getItem(POSTER_CACHE_KEY+'-miss')||'{}'); } catch(e) {}
+  const queue = todo.filter(i=>!miss[i.t]);
+  async function worker(){
+    while(queue.length){
+      const it = queue.shift();
+      try {
+        const p = await tmdbPoster(it);
+        if (p) POSTERS[it.t]=p; else miss[it.t]=1;
+      } catch(e) { console.warn('poster failed', it.t, e); }
+      if (queue.length % 8 === 0) drawWall();
+    }
+  }
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  try { localStorage.setItem(POSTER_CACHE_KEY, JSON.stringify(POSTERS)); localStorage.setItem(POSTER_CACHE_KEY+'-miss', JSON.stringify(miss)); } catch(e) {}
+  drawWall();
+}
+
+// KPIs
+const totalMin = watched.reduce((s,i)=>s+(i.len||0),0);
+const personMin = watched.reduce((s,i)=>s+(i.len||0)*i.crowd.length,0);
+const allVals = rated.flatMap(i=>i.vals);
+document.getElementById('kpis').innerHTML = [
+  [watched.length, `of ${items.length} titles watched`],
+  [Math.round(totalMin/60), 'hours of Marvel (and friends)'],
+  [Math.round(personMin/60/24*10)/10, 'days of combined watching across everyone'],
+  [(Math.round(mean(allVals)*10)/10).toFixed(1), `average score from ${allVals.length} ratings`]
+].map(([b,s])=>`<div class="kpi"><b>${b}</b><small>${s}</small></div>`).join('');
+
+// saga meters
+document.getElementById('sagas').innerHTML = SAGAS.map(s=>{
+  const all = items.filter(i=>i.ph===s.n), done = all.filter(i=>i.w);
+  const mins = done.reduce((a,i)=>a+(i.len||0),0);
+  return `<div class="meter"><div class="nm"><span class="sw" style="background:${s.c}"></span>${s.n}</div>
+   <div class="track"><div class="fill" style="width:${all.length?done.length/all.length*100:0}%;background:${s.c}"></div></div>
+   <div class="v">${done.length}/${all.length} · ${Math.round(mins/60)}h</div></div>`;
+}).join('');
+
+// wall
+const sagaSel=document.getElementById('sagaSel');
+sagaSel.innerHTML='<option value="">All sagas</option>'+SAGAS.map(s=>`<option>${s.n}</option>`).join('');
+let wf='all';
+function drawWall(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=items.filter(i=>(wf==='all'||(wf==='done')===i.w)&&(!sagaSel.value||i.ph===sagaSel.value)&&(!document.getElementById('typeSel').value||i.k===document.getElementById('typeSel').value)&&(!q||i.t.toLowerCase().includes(q)));
+  const so=document.getElementById('sortSel').value;
+  if(so==='year') list.sort((a,b)=>a.y-b.y||a.idx-b.idx);
+  else if(so==='rating') list.sort((a,b)=>(b.avg??-1)-(a.avg??-1));
+  else if(so==='runtime') list.sort((a,b)=>(b.len||0)-(a.len||0));
+  document.getElementById('wallcount').textContent=`${list.length} title${list.length===1?'':'s'}`;
+  document.getElementById('wallgrid').innerHTML=list.map(i=>{
+    const sz=i.t.length<=12?'s1':i.t.length<=24?'s2':'s3';
+    const p=POSTERS[i.t];
+    return `<button class="tile ${i.w?'':'todo'} ${p?'has-img':''}" data-i="${i.idx}" style="--sc:${SC[i.ph]}" title="${esc(i.t)}">
+    ${p?`<img class="poster" loading="lazy" src="${IMG}w342${p}" alt="${esc(i.t)} poster" onerror="this.parentNode.classList.remove('has-img');this.remove()">`:''}
+    <div class="pt"><span>${i.k}</span><span>${i.w?'':'To go'}</span></div>
+    <div class="pti ${sz}">${esc(i.t)}</div>
+    <div class="pb2"><div><div class="yr">${i.y}</div><div class="rt">${i.len?fmtH(i.len):'?'}</div></div>${i.avg!==null?badge(i.avg):''}</div></button>`;}).join('')
+    || '<div class="count">Nothing matches that.</div>';
+}
+document.getElementById('wallctl').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return; wf=b.dataset.f;
+  document.querySelectorAll('#wallctl .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawWall();
+});
+[sagaSel,document.getElementById('typeSel'),document.getElementById('q'),document.getElementById('sortSel')].forEach(el=>el.addEventListener('input',drawWall));
+document.getElementById('wallgrid').addEventListener('click',e=>{const t=e.target.closest('.tile'); if(t) openItem(+t.dataset.i);});
+drawWall();
+document.getElementById('keybanner').hidden = !!TMDB_KEY;
+loadPosters();
+
+// leaderboard
+const ranked=[...rated].sort((a,b)=>b.avg-a.avg||b.vals.length-a.vals.length);
+function drawLB(m){
+  let rows = m==='top'?ranked.slice(0,10): m==='bottom'?ranked.slice(-10).reverse().map((x,i)=>x): ranked;
+  const start = m==='bottom'?ranked.length-rows.length:0;
+  document.getElementById('lb').innerHTML=rows.map((i,k)=>{
+    const rk = m==='bottom'? ranked.length-k : start+k+1;
+    return `<div class="lbrow" data-i="${i.idx}"><div class="rk">${rk}</div><div class="tt" title="${esc(i.t)}">${esc(i.t)}</div>
+    <div class="bw"><div class="bf" style="width:${i.avg*10}%"></div></div><div class="vl">${i.avg.toFixed(1)} <small>n=${i.vals.length}</small></div></div>`;}).join('');
+}
+drawLB('top');
+document.getElementById('lbctl').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('#lbctl .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawLB(b.dataset.m);
+});
+document.getElementById('lb').addEventListener('click',e=>{const t=e.target.closest('.lbrow'); if(t) openItem(+t.dataset.i);});
+
+// heatmap
+const hmPeople=P.filter(p=>rated.some(i=>p in i.r));
+document.getElementById('hm').innerHTML =
+ `<thead><tr><th style="text-align:left;padding-left:12px">Title</th>${hmPeople.map(p=>`<th>${p}</th>`).join('')}<th>Avg</th></tr></thead><tbody>`+
+ rated.map(i=>`<tr><td class="lab" title="${esc(i.t)}">${esc(i.t)}</td>`+hmPeople.map(p=>{
+   const v=i.r[p]; if(v===undefined) return '<td class="c e">·</td>';
+   const h=heat(v); return `<td class="c" style="background:${h.bg};color:${h.fg}" data-t="${esc(p)}: ${v} on ${esc(i.t)}">${v%1?v.toFixed(1):v}</td>`;
+ }).join('')+`<td class="avg">${i.avg.toFixed(1)}</td></tr>`).join('')+'</tbody>';
+document.getElementById('hm').addEventListener('mousemove',e=>{const c=e.target.closest('td[data-t]'); c?showTip(e,c.dataset.t):hideTip();});
+document.getElementById('hm').addEventListener('mouseleave',hideTip);
+
+// friends
+const pstat=P.map(p=>{
+  const mine=watched.filter(i=>i.crowd.includes(p));
+  const rs=rated.filter(i=>p in i.r).map(i=>i.r[p]);
+  return {p,n:mine.length,mins:mine.reduce((s,i)=>s+(i.len||0),0),rn:rs.length,ra:rs.length?mean(rs):null};
+});
+const att=[...pstat].sort((a,b)=>b.n-a.n), maxN=att[0].n;
+document.getElementById('attBars').innerHTML=att.map(s=>`<div class="prow"><div class="pn">${s.p}</div><div class="pb"><div class="pf" style="width:${s.n/maxN*100}%;background:var(--accent)"></div></div><div class="pv">${s.n} · ${Math.round(s.mins/60)}h</div></div>`).join('');
+const avgs=pstat.filter(s=>s.rn>=5).sort((a,b)=>b.ra-a.ra);
+document.getElementById('avgBars').innerHTML=avgs.map(s=>`<div class="prow"><div class="pn">${s.p}</div><div class="pb"><div class="pf" style="width:${s.ra*10}%;background:var(--accent2)"></div></div><div class="pv">${s.ra.toFixed(1)} · n=${s.rn}</div></div>`).join('');
+
+// best saga
+const sr=SAGAS.map(s=>{const r=rated.filter(i=>i.ph===s.n);return {s,n:r.length,avg:r.length?mean(r.map(i=>i.avg)):null};}).filter(x=>x.avg!==null).sort((a,b)=>b.avg-a.avg);
+document.getElementById('sagaRank').innerHTML=sr.map((x,k)=>`<div class="meter"><div class="nm"><span class="sw" style="background:${x.s.c}"></span>${x.s.n}</div>
+ <div class="track"><div class="fill" style="width:${x.avg*10}%;background:${x.s.c}"></div></div><div class="v"><b style="color:var(--text)">${x.avg.toFixed(1)}</b> · ${x.n} rated</div></div>`).join('');
+
+// taste match
+const cands=P.filter(p=>rated.filter(i=>p in i.r).length>=10);
+const gap={}, pairs=[];
+cands.forEach(a=>cands.forEach(b=>{ if(a===b) return;
+  const sh=rated.filter(i=>a in i.r&&b in i.r);
+  if(sh.length>=6){ const g=mean(sh.map(i=>Math.abs(i.r[a]-i.r[b]))); gap[a+'|'+b]={g,n:sh.length}; if(a<b) pairs.push({a,b,g,n:sh.length}); }
+}));
+document.getElementById('mx').innerHTML='<tr><th></th>'+cands.map(p=>`<th>${p}</th>`).join('')+'</tr>'+cands.map(a=>'<tr><th>'+a+'</th>'+cands.map(b=>{
+  if(a===b) return '<td class="e">–</td>';
+  const x=gap[a+'|'+b]; if(!x) return '<td class="e">·</td>';
+  const h=heat(10-Math.min(x.g,5)*2);
+  return `<td style="background:${h.bg};color:${h.fg}" data-t="${a} & ${b}: off by ${x.g.toFixed(1)} on average (${x.n} shared titles)">${x.g.toFixed(1)}</td>`;}).join('')+'</tr>').join('');
+document.getElementById('mx').addEventListener('mousemove',e=>{const c=e.target.closest('td[data-t]'); c?showTip(e,c.dataset.t):hideTip();});
+document.getElementById('mx').addEventListener('mouseleave',hideTip);
+pairs.sort((a,b)=>a.g-b.g);
+if(pairs.length>1) document.getElementById('pairFacts').innerHTML=
+ [['Most in sync',pairs[0]],['Most opposite',pairs[pairs.length-1]]].map(([k,p])=>`<div class="fact" style="cursor:default"><div class="k">${k}</div><div class="big">${p.a} &amp; ${p.b}</div><div class="d">Usually ${p.g.toFixed(1)} points apart across ${p.n} shared titles</div></div>`).join('');
+
+// hot takes
+const takeCards=cands.map(p=>{
+  const rows=rated.filter(i=>p in i.r).map(i=>{const o=Object.entries(i.r).filter(([q])=>q!==p).map(([,v])=>v); return o.length>=3?{i,mine:i.r[p],oth:mean(o),d:i.r[p]-mean(o)}:null;}).filter(Boolean);
+  if(rows.length<5) return '';
+  rows.sort((a,b)=>b.d-a.d); const hi=rows[0], lo=rows[rows.length-1];
+  const ln=(x,cls,l)=>`<div class="ln" data-i="${x.i.idx}">${l}: <b>${esc(x.i.t)}</b> — gave <b>${x.mine}</b>, everyone else <b>${x.oth.toFixed(1)}</b> <span class="${cls}">(${x.d>0?'+':''}${x.d.toFixed(1)})</span></div>`;
+  return `<div class="take"><h4>${p}</h4>${ln(hi,'up','Loved more')}${ln(lo,'dn','Rated lower')}</div>`;
+}).join('');
+document.getElementById('takesGrid').innerHTML=takeCards;
+document.getElementById('takesGrid').addEventListener('click',e=>{const t=e.target.closest('.ln'); if(t) openItem(+t.dataset.i);});
+
+// what's next
+const todo=items.filter(i=>!i.w);
+function showPick(i){
+  document.getElementById('pick').innerHTML=`<div class="tag" style="color:${SC[i.ph]}">${i.ph}</div><h3 style="font-size:34px;line-height:1">${esc(i.t)}</h3>
+   <div class="count" style="margin:6px 0 10px">${i.k} · ${i.y} · ${i.len?fmtH(i.len):'?'}</div>
+   <button class="chip" onclick="openItem(${i.idx})">Details</button>`;
+}
+document.getElementById('btnNext').onclick=()=>showPick(todo[0]);
+document.getElementById('btnRand').onclick=()=>showPick(todo[Math.floor(Math.random()*todo.length)]);
+
+// fun facts
+const withN=(k)=>rated.filter(i=>i.vals.length>=k);
+const topR=[...withN(4)].sort((a,b)=>b.avg-a.avg)[0];
+const lowR=[...withN(4)].sort((a,b)=>a.avg-b.avg)[0];
+const divis=[...withN(5)].filter(i=>i!==lowR).sort((a,b)=>sd(b.vals)-sd(a.vals))[0];
+const crowd=[...watched].sort((a,b)=>b.crowd.length-a.crowd.length)[0];
+const longest=[...watched].sort((a,b)=>(b.len||0)-(a.len||0))[0];
+const shortest=[...watched].filter(i=>i.len).sort((a,b)=>a.len-b.len)[0];
+const harsh=avgs[avgs.length-1], kind=avgs[0];
+const unan=withN(5).filter(i=>i!==topR&&i!==crowd&&i.vals.every(v=>v>=8)).sort((a,b)=>b.vals.length-a.vals.length)[0];
+const facts=[
+ ['Crowd favourite',topR.t,`${topR.avg.toFixed(1)} average from ${topR.vals.length} people (4+ ratings)`,topR.idx],
+ ['Group disappointment',lowR.t,`${lowR.avg.toFixed(1)} average from ${lowR.vals.length} people`,lowR.idx],
+ ['Most divisive',divis.t,`Scores ran ${Math.min(...divis.vals)} to ${Math.max(...divis.vals)} (5+ ratings)`,divis.idx],
+ ['Biggest crowd',crowd.t,`${crowd.crowd.length} of us watched it together`,crowd.idx],
+ ['Longest sit',longest.t,`${fmtH(longest.len)} of runtime`,longest.idx],
+ ['Quickest watch',shortest.t,`Only ${fmtH(shortest.len)}`,shortest.idx],
+ ['Toughest critic',harsh.p,`Averages ${harsh.ra.toFixed(1)} across ${harsh.rn} ratings`,null],
+ ['Most generous',kind.p,`Averages ${kind.ra.toFixed(1)} across ${kind.rn} ratings`,null]
+];
+if(unan) facts.push(['Nobody hated it',unan.t,`All ${unan.vals.length} scores were 8 or higher`,unan.idx]);
+const used=new Set([topR,lowR,divis,crowd,longest,shortest,unan]);
+const tens=[...rated].map(i=>({i,n:i.vals.filter(v=>v>=10).length})).filter(x=>x.n>0&&!used.has(x.i)).sort((a,b)=>b.n-a.n)[0];
+if(tens){ used.add(tens.i); facts.push(['Most perfect scores',tens.i.t,`${tens.n} people gave it a full 10`,tens.i.idx]); }
+const gem=[...rated].filter(i=>i.vals.length>=3&&i.vals.length<=5&&!used.has(i)).sort((a,b)=>b.avg-a.avg)[0];
+if(gem) facts.push(['Hidden gem',gem.t,`${gem.avg.toFixed(1)} average, but only ${gem.vals.length} of us rated it`,gem.idx]);
+const binge=[...pstat].sort((a,b)=>b.mins-a.mins)[0];
+facts.push(['Binge champion',binge.p,`${Math.round(binge.mins/60)} hours across ${binge.n} titles`,null]);
+document.getElementById('factGrid').innerHTML=facts.map(f=>`<div class="fact" ${f[3]!==null?`data-i="${f[3]}"`:''}><div class="k">${f[0]}</div><div class="big">${esc(f[1])}</div><div class="d">${f[2]}</div></div>`).join('');
+document.getElementById('factGrid').addEventListener('click',e=>{const t=e.target.closest('.fact[data-i]'); if(t) openItem(+t.dataset.i);});
+
+// notes
+document.getElementById('notes').innerHTML = '<b>Heads-up from the spreadsheet:</b> '+
+ 'the sheet has release years, not watch dates, so “order” means the order of your rows. '+
+ 'Mama is kept out of every average, crowd and chart; her scores only show inside a title’s pop-up, labelled separately. '+
+ 'Moon Knight is still ticked on the Ratings page but not on the checklist, so it counts as not watched.';
+
+// modal
+const modal=document.getElementById('modal'), sheet=document.getElementById('sheet');
+function openItem(i){
+  const it=items[i];
+  const rs=Object.entries(it.r).sort((a,b)=>b[1]-a[1]);
+  sheet.innerHTML=`<button class="x" aria-label="Close">✕</button>
+   ${POSTERS[it.t]?`<img class="modalposter" src="${IMG}w185${POSTERS[it.t]}" alt="${esc(it.t)} poster">`:''}
+   <div class="tag" style="color:${SC[it.ph]}">${it.ph}</div><h3>${esc(it.t)}</h3>
+   <div class="meta">${it.k} · ${it.y} · ${it.len?fmtH(it.len):'runtime unknown'} · ${it.w?'Watched in the marathon':'Still to go'}</div>
+   ${it.avg!==null?`<div style="margin-bottom:12px">${badge(it.avg)} <span class="tag">group average · ${it.vals.length} ratings</span></div>`:''}
+   ${it.crowd.length?`<div class="tag" style="margin-bottom:6px">Who was there (${it.crowd.length})</div><div>${it.crowd.map(p=>`<span class="pill">${p}</span>`).join('')}</div>`:''}
+   ${it.mama||it.mr!==null?`<div class="tag" style="margin-bottom:6px">Mama${it.mr!==null?' scored '+it.mr:' watched'} · not counted in the group numbers</div>`:''}
+   ${rs.length?`<div class="tag" style="margin:10px 0 4px">Scores</div>`+rs.map(([p,v])=>`<div class="prow"><div class="pn">${p}</div><div class="pb"><div class="pf" style="width:${v*10}%;background:var(--accent)"></div></div><div class="pv">${v}</div></div>`).join(''):''}`;
+  modal.classList.add('open'); sheet.querySelector('.x').focus();
+}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x')) modal.classList.remove('open');});
+addEventListener('keydown',e=>{if(e.key==='Escape') modal.classList.remove('open');});
+</script>
+</body>
+</html>
